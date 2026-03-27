@@ -35,7 +35,7 @@ function App() {
     setError(null);
     const newResult = floatHexToAll(cleaned, false);
     if (newResult === null) {
-      setError('Invalid Float hex value');
+      setError('Float (32-bit) の Hex値が無効です。0-9, A-F の8桁で入力してください');
       return;
     }
     setResult(newResult);
@@ -52,7 +52,7 @@ function App() {
     setError(null);
     const newResult = floatHexToAll(cleaned, true);
     if (newResult === null) {
-      setError('Invalid Float hex value');
+      setError('Float (32-bit) の Hex値が無効です。0-9, A-F の8桁で入力してください');
       return;
     }
     setResult(newResult);
@@ -69,7 +69,7 @@ function App() {
     setError(null);
     const newResult = doubleHexToAll(cleaned, false);
     if (newResult === null) {
-      setError('Invalid Double hex value');
+      setError('Double (64-bit) の Hex値が無効です。0-9, A-F の16桁で入力してください');
       return;
     }
     setResult(newResult);
@@ -86,7 +86,7 @@ function App() {
     setError(null);
     const newResult = doubleHexToAll(cleaned, true);
     if (newResult === null) {
-      setError('Invalid Double hex value');
+      setError('Double (64-bit) の Hex値が無効です。0-9, A-F の16桁で入力してください');
       return;
     }
     setResult(newResult);

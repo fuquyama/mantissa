@@ -21,6 +21,7 @@ export const HexField: React.FC<HexFieldProps> = ({
   onLeChange,
 }) => {
   const [copied, setCopied] = useState<'be' | 'le' | null>(null);
+  const [copyError, setCopyError] = useState<string | null>(null);
   const [editingBe, setEditingBe] = useState(false);
   const [editingLe, setEditingLe] = useState(false);
   const [inputValue, setInputValue] = useState('');
@@ -29,9 +30,11 @@ export const HexField: React.FC<HexFieldProps> = ({
     try {
       await navigator.clipboard.writeText(text);
       setCopied(type);
+      setCopyError(null);
       setTimeout(() => setCopied(null), 1000);
-    } catch (err) {
-      console.error('Failed to copy:', err);
+    } catch {
+      setCopyError('コピーに失敗しました');
+      setTimeout(() => setCopyError(null), 3000);
     }
   };
 
@@ -100,6 +103,9 @@ export const HexField: React.FC<HexFieldProps> = ({
   return (
     <div className="bg-[#252526] rounded-lg p-4 min-w-[200px]">
       <h3 className="text-sm font-medium text-gray-400 mb-3">{label}</h3>
+      {copyError && (
+        <p className="text-xs text-red-400 mb-2">{copyError}</p>
+      )}
 
       {/* Big Endian */}
       <div className="mb-2">

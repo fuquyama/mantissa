@@ -7,6 +7,18 @@ interface DecimalInputProps {
 }
 
 /**
+ * 特殊値をパースする
+ * @returns 数値、または特殊値でない場合は null
+ */
+function parseSpecialValue(input: string): number | null {
+  const lowerInput = input.toLowerCase().trim();
+  if (lowerInput === 'nan') return NaN;
+  if (lowerInput === 'inf' || lowerInput === 'infinity' || lowerInput === '+inf' || lowerInput === '+infinity') return Infinity;
+  if (lowerInput === '-inf' || lowerInput === '-infinity') return -Infinity;
+  return null;
+}
+
+/**
  * 実数入力コンポーネント
  * 入力中の文字列を維持し、blur や Enter で値を確定する
  */
@@ -32,17 +44,9 @@ export const DecimalInput: React.FC<DecimalInputProps> = ({ value, onChange, err
     setInputValue(newValue);
 
     // 特殊値の即時変換
-    const lowerInput = newValue.toLowerCase().trim();
-    if (lowerInput === 'nan') {
-      onChange(NaN);
-      return;
-    }
-    if (lowerInput === 'inf' || lowerInput === 'infinity' || lowerInput === '+inf' || lowerInput === '+infinity') {
-      onChange(Infinity);
-      return;
-    }
-    if (lowerInput === '-inf' || lowerInput === '-infinity') {
-      onChange(-Infinity);
+    const specialValue = parseSpecialValue(newValue);
+    if (specialValue !== null) {
+      onChange(specialValue);
       return;
     }
 
@@ -69,17 +73,9 @@ export const DecimalInput: React.FC<DecimalInputProps> = ({ value, onChange, err
       return;
     }
 
-    const lowerInput = inputValue.toLowerCase().trim();
-    if (lowerInput === 'nan') {
-      onChange(NaN);
-      return;
-    }
-    if (lowerInput === 'inf' || lowerInput === 'infinity' || lowerInput === '+inf' || lowerInput === '+infinity') {
-      onChange(Infinity);
-      return;
-    }
-    if (lowerInput === '-inf' || lowerInput === '-infinity') {
-      onChange(-Infinity);
+    const specialValue = parseSpecialValue(inputValue);
+    if (specialValue !== null) {
+      onChange(specialValue);
       return;
     }
 

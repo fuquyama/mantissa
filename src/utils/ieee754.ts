@@ -190,12 +190,7 @@ export function floatHexToAll(hex: string, isLittleEndian: boolean): ConversionR
  */
 export function doubleHexToAll(hex: string, isLittleEndian: boolean): ConversionResult | null {
   const cleaned = hex.startsWith('0x') ? hex.slice(2) : hex;
-  if (cleaned.length !== 16) {
-    return null;
-  }
-
-  const value = parseHex(cleaned);
-  if (value === null) {
+  if (cleaned.length !== 16 || !/^[0-9a-fA-F]+$/.test(cleaned)) {
     return null;
   }
 
