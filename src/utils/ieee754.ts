@@ -18,19 +18,6 @@ function uint64ToHex(high: number, low: number): string {
 }
 
 /**
- * 16進数文字列を解析して数値に変換
- * 不正な文字列の場合は null を返す
- */
-function parseHex(hex: string): number | null {
-  // 0x プレフィックスがあれば削除
-  const cleaned = hex.startsWith('0x') ? hex.slice(2) : hex;
-  if (!/^[0-9a-fA-F]+$/.test(cleaned)) {
-    return null;
-  }
-  return parseInt(cleaned, 16);
-}
-
-/**
  * Float (32-bit) の変換結果
  */
 export interface FloatBits {
@@ -155,12 +142,7 @@ export function decimalToAll(value: number): ConversionResult {
  */
 export function floatHexToAll(hex: string, isLittleEndian: boolean): ConversionResult | null {
   const cleaned = hex.startsWith('0x') ? hex.slice(2) : hex;
-  if (cleaned.length !== 8) {
-    return null;
-  }
-
-  const bits = parseHex(cleaned);
-  if (bits === null) {
+  if (cleaned.length !== 8 || !/^[0-9a-fA-F]+$/.test(cleaned)) {
     return null;
   }
 
