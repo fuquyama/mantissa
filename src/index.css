@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* ダークモード・VS Code風カラースキーム */
+:root {
+  --bg-primary: #1e1e1e;
+  --bg-secondary: #252526;
+  --bg-tertiary: #2d2d30;
+  --text-primary: #cccccc;
+  --text-secondary: #9d9d9d;
+  --accent: #0e639c;
+  --accent-hover: #1177bb;
+  --border: #3c3c3c;
+  --error: #f44747;
+  --success: #4ec9b0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* 入力フィールドのスタイル */
+input[type="number"],
+input[type="text"] {
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+input.error {
+  border-color: var(--error);
+}
+
+/* ボタンのスタイル */
+button {
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: 4px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+button:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+button:active {
+  background-color: var(--accent-hover);
+}
+
+/* Hex表示のスタイル */
+.hex-value {
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 14px;
+}
+
+/* コピー成功時のアニメーション */
+.copy-success {
+  color: var(--success);
+}
