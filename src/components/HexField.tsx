@@ -102,18 +102,18 @@ export const HexField: React.FC<HexFieldProps> = ({
 
   return (
     <div className="bg-[#252526] rounded-lg p-4 min-w-[200px]">
-      <h3 className="text-sm font-medium text-gray-400 mb-3">{label}</h3>
+      <h3 className="text-base font-medium text-gray-400 mb-3">{label}</h3>
       {copyError && (
-        <p className="text-xs text-red-400 mb-2">{copyError}</p>
+        <p className="text-sm text-red-400 mb-2">{copyError}</p>
       )}
 
       {/* Big Endian */}
       <div className="mb-2">
         <div className="flex items-center justify-between mb-1">
-          <span className="text-xs text-gray-500">BE:</span>
+          <span className="text-sm text-gray-500">BE:</span>
           <button
             onClick={() => copyToClipboard(beValue, 'be')}
-            className="text-gray-400 hover:text-white transition-colors text-xs"
+            className="text-gray-400 hover:text-white transition-colors text-sm"
             title="コピー"
           >
             {copied === 'be' ? (
@@ -130,13 +130,13 @@ export const HexField: React.FC<HexFieldProps> = ({
             onChange={(e) => setInputValue(e.target.value.toUpperCase())}
             onBlur={handleBeBlur}
             onKeyDown={(e) => handleKeyDown(e, 'be')}
-            className="w-full px-2 py-1 bg-[#1e1e1e] border border-blue-500 rounded text-green-400 font-mono text-sm focus:outline-none"
+            className="w-full px-2 py-1 bg-[#1e1e1e] border border-blue-500 rounded text-green-400 font-mono text-base focus:outline-none"
             autoFocus
           />
         ) : (
           <div
             tabIndex={editable ? 0 : undefined}
-            className={`font-mono text-sm text-green-400 ${
+            className={`font-mono text-base text-green-400 ${
               editable ? 'cursor-pointer hover:bg-[#3c3c3c] rounded px-1 -mx-1 focus:ring-2 focus:ring-blue-500 focus:outline-none' : ''
             }`}
             onClick={handleBeClick}
@@ -151,10 +151,10 @@ export const HexField: React.FC<HexFieldProps> = ({
       {/* Little Endian */}
       <div>
         <div className="flex items-center justify-between mb-1">
-          <span className="text-xs text-gray-500">LE:</span>
+          <span className="text-sm text-gray-500">LE:</span>
           <button
             onClick={() => copyToClipboard(leValue, 'le')}
-            className="text-gray-400 hover:text-white transition-colors text-xs"
+            className="text-gray-400 hover:text-white transition-colors text-sm"
             title="コピー"
           >
             {copied === 'le' ? (
@@ -171,13 +171,13 @@ export const HexField: React.FC<HexFieldProps> = ({
             onChange={(e) => setInputValue(e.target.value.toUpperCase())}
             onBlur={handleLeBlur}
             onKeyDown={(e) => handleKeyDown(e, 'le')}
-            className="w-full px-2 py-1 bg-[#1e1e1e] border border-blue-500 rounded text-blue-400 font-mono text-sm focus:outline-none"
+            className="w-full px-2 py-1 bg-[#1e1e1e] border border-blue-500 rounded text-blue-400 font-mono text-base focus:outline-none"
             autoFocus
           />
         ) : (
           <div
             tabIndex={editable ? 0 : undefined}
-            className={`font-mono text-sm text-blue-400 ${
+            className={`font-mono text-base text-blue-400 ${
               editable ? 'cursor-pointer hover:bg-[#3c3c3c] rounded px-1 -mx-1 focus:ring-2 focus:ring-blue-500 focus:outline-none' : ''
             }`}
             onClick={handleLeClick}
