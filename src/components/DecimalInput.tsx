@@ -102,7 +102,7 @@ export const DecimalInput: React.FC<DecimalInputProps> = ({ value, onChange, err
 
   return (
     <div className="w-full">
-      <label className="block text-sm font-medium mb-2 text-gray-300">
+      <label className="block text-base font-medium mb-2 text-gray-300">
         実数 (Decimal)
       </label>
       <input
@@ -113,12 +113,12 @@ export const DecimalInput: React.FC<DecimalInputProps> = ({ value, onChange, err
         onFocus={handleFocus}
         onKeyDown={handleKeyDown}
         placeholder="3.14159, NaN, Infinity..."
-        className={`w-full px-4 py-3 bg-[#2d2d30] border rounded-md text-white font-mono text-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+        className={`w-full px-4 py-3 bg-[#2d2d30] border rounded-md text-white font-mono text-xl focus:outline-none focus:ring-2 focus:ring-blue-500 ${
           error ? 'border-red-500' : 'border-[#3c3c3c]'
         }`}
       />
       {error && (
-        <p className="mt-1 text-sm text-red-400">{error}</p>
+        <p className="mt-1 text-base text-red-400">{error}</p>
       )}
     </div>
   );

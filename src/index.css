@@ -63,7 +63,7 @@ button:active {
 /* Hex表示のスタイル */
 .hex-value {
   font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 /* コピー成功時のアニメーション */

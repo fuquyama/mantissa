@@ -98,10 +98,10 @@ function App() {
       <div className="max-w-xl mx-auto">
         {/* ヘッダー */}
         <div className="flex items-center justify-between mb-4">
-          <h1 className="text-xl font-semibold text-gray-200">
+          <h1 className="text-2xl font-semibold text-gray-200">
             mantissa
           </h1>
-          <span className="text-xs text-gray-600">
+          <span className="text-sm text-gray-600">
             Tab で移動 / Enter で編集
           </span>
         </div>
@@ -114,7 +114,7 @@ function App() {
             error={error ?? undefined}
           />
           {decimalValue !== null && getSpecialValueName(decimalValue) && (
-            <p className="mt-2 text-sm text-yellow-400">
+            <p className="mt-2 text-base text-yellow-400">
               特殊値: {getSpecialValueName(decimalValue)}
             </p>
           )}
